@@ -55,3 +55,19 @@ input,select{width:100%;margin-top:10px;background:var(--bg);color:var(--tx);bor
 [hidden]{display:none!important}
 @media(min-width:760px){nav{order:0;width:auto;gap:28px}.duas{grid-template-columns:1.15fr .85fr}.hero{padding:88px 0 100px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* Blocos arredondados, abas brancas, demonstração e preço */
+.faixa,.clara{margin:12px 8px;border:1px solid var(--b);border-radius:36px}
+.clara{--s:#f3f3f5;--b:#e1e2e6;--tx:#17191d;--mut:#50535b;background:#fff;color:var(--tx)}
+.clara .selo,.clara summary::after{color:#a84600}.clara :focus-visible{outline-color:#17191d}
+nav{gap:12px;overflow-x:auto;white-space:nowrap}
+.itens{margin-top:14px}.itens li::before{content:"✓ ";color:var(--or);font-weight:700}
+.app{margin-top:24px;background:var(--s);border:1px solid var(--b);border-radius:28px;overflow:hidden}
+.abas{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px;border-bottom:1px solid var(--b)}
+.abas button,.linha button{min-height:44px;border:1px solid var(--b);border-radius:99px;background:var(--bg);color:var(--tx);font:700 .85rem Arial,sans-serif;cursor:pointer;padding:0 8px}
+.abas [aria-pressed=true]{background:#fff;color:#17191d}
+.tela{padding:16px;min-height:340px}.sim{padding:0 16px 16px}.sim .btn{width:100%}
+.resumo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.resumo div{background:var(--bg);border-radius:16px;padding:10px;font-size:.78rem;color:var(--mut)}.resumo b{display:block;color:var(--tx);font-size:1rem}
+.linha{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--b);font-size:.9rem}.alerta{color:var(--or);font-weight:700}
+input[type=range]{accent-color:var(--or);padding:0;border:0;background:none;min-height:44px}
+.comp{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:16px}.comp b{display:block;font-size:2.4rem}.comp .destaque{border:3px solid var(--or)}
