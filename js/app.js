@@ -1,11 +1,9 @@
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 const PIXEL='784586173000434';
-const FONTES='https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;600;700&display=swap';
 
 /* Modo local: arquivo aberto no computador ou servidor de teste na própria rede. */
 const LOCAL=!/^https?:$/.test(location.protocol)||/^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|\[::1\]|0\.0\.0\.0)|\.local$/.test(location.hostname);
-const folha=document.createElement('link'); folha.rel='stylesheet'; folha.href=LOCAL?'assets/fonts/fontes.css':FONTES; document.head.appendChild(folha);
 window.simulados=[];
 
 /* Consentimento e Meta Pixel: nada é carregado nem disparado sem o aceite. */
@@ -69,7 +67,7 @@ f.onsubmit=e=>{
 /* No modo local, checkout e WhatsApp não abrem: só mostram o destino. */
 if(LOCAL){
   $('#local').hidden=false;
-  $$('a[href^="https://pay.kiwify.com.br/"],a[href^="https://wa.me/"]').forEach(a=>{
+  $$('a[href^="https://pay.kiwify.com.br/"],a[href^="https://wa.me/"],a[href^="mailto:"]').forEach(a=>{
     a.dataset.destino=a.href; a.href='#';
     a.addEventListener('click',e=>{e.preventDefault();$('#destino').textContent=decodeURIComponent(a.dataset.destino);$('#sim').showModal()});
   });
